@@ -1,0 +1,5 @@
+# npm でダウンロードしたパッケージ（npm install で再現できる）
+node_modules/
+
+# Vite が作る本番用のファイル（npm run build で再現できる）
+dist/

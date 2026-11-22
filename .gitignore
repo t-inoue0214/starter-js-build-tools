@@ -1,0 +1,21 @@
+# npm 依存パッケージ（package-lock.json があれば npm ci で復元できる）
+node_modules/
+
+# Vite ビルド出力
+dist/
+
+# npm pack の生成物
+*.tgz
+
+# npm のデバッグログ
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+.idea/
+
+# 学習資料作成のための一時的なファイル
+.claude
+.markdownlint.json
+.markdownlint-cli2.jsonc
+.textlintrc.json

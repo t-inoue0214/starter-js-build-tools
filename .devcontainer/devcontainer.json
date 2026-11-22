@@ -1,0 +1,68 @@
+{
+    "name": "Node Build Tools Learning (Vite + Nexus)",
+    "image": "mcr.microsoft.com/devcontainers/javascript-node:26-bookworm",
+    "features": {
+        // Nexus コンテナを起動するために Docker-in-Docker を使う
+        "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    },
+    // Nexus は Java 製でメモリを多く使うため、十分なスペックを要求する
+    "hostRequirements": {
+        "cpus": 4,
+        "memory": "8gb"
+    },
+    "mounts": [
+        // Nexus のデータ(アップロードしたパッケージ等)を再ビルド後も保持する
+        "source=nexus-data,target=/var/lib/docker/volumes/nexus-data,type=volume"
+    ],
+    "forwardPorts": [
+        3000,
+        5173,
+        4173,
+        8081
+    ],
+    "portsAttributes": {
+        "3000": {
+            "label": "第2章 ビルドツールなしのサーバー"
+        },
+        "5173": {
+            "label": "Vite dev server"
+        },
+        "4173": {
+            "label": "Vite preview"
+        },
+        "8081": {
+            "label": "Sonatype Nexus",
+            "onAutoForward": "notify"
+        }
+    },
+    "containerEnv": {
+        "NEXUS_URL": "http://localhost:8081"
+    },
+    // コンテナ起動のたびに Nexus を起動する(初回は作成、2回目以降は再開)
+    // 教材の手順を再現できるよう、Nexus のバージョンは固定する
+    "postStartCommand": "docker start nexus 2>/dev/null || docker run -d --name nexus -p 8081:8081 -v nexus-data:/nexus-data sonatype/nexus3:3.98.3",
+    "postCreateCommand": "npm install -g markdownlint-cli2 textlint textlint-rule-preset-ja-technical-writing",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "dbaeumer.vscode-eslint",
+                "esbenp.prettier-vscode",
+                "ms-azuretools.vscode-docker",
+                "davidanson.vscode-markdownlint",
+                "MermaidChart.vscode-mermaid-chart"
+            ],
+            "settings": {
+                "files.encoding": "utf8",
+                "editor.formatOnSave": true,
+                "editor.defaultFormatter": "esbenp.prettier-vscode",
+                "editor.codeActionsOnSave": {
+                    "source.fixAll.markdownlint": "explicit"
+                },
+                "[markdown]": {
+                    "editor.formatOnSave": false
+                }
+            }
+        }
+    },
+    "remoteUser": "node"
+}

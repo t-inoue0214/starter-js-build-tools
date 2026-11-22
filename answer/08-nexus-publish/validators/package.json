@@ -1,0 +1,22 @@
+{
+  "name": "@starter/validators",
+  "version": "1.1.0-beta.0",
+  "description": "郵便番号や電話番号などの入力チェックをまとめた社内向けパッケージ",
+  "type": "module",
+  "main": "./dist/validators.js",
+  "exports": {
+    ".": "./dist/validators.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  },
+  "publishConfig": {
+    "registry": "http://localhost:8081/repository/npm-hosted/"
+  }
+}
