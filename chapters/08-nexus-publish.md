@@ -17,6 +17,7 @@
 - [第7章](./07-create-module.md) を終えていること
 - `work/validators/` が `answer/07-create-module/validators/` と同じ状態であること
 - 第6章で設定した Nexus の admin のパスワードがわかること
+- 第6章で作った `npm-proxy` と `npm-group` が、Nexus のリポジトリの一覧にあること
 
 ## ステップ1: 公開の流れを知る
 
@@ -45,29 +46,29 @@ sequenceDiagram
 
 ## ステップ2: npm-hosted を作り、npm-group に加える
 
-Nexus の画面に admin でログインし、歯車のアイコン →「Repository」→「Repositories」を開きます。
+Nexus の画面に admin でログインし、第6章と同じように、左端の一番下の歯車のアイコン →「Repositories」の「View」でリポジトリの一覧を開きます。
 
 ### npm-hosted を作る
 
-1. 「Create repository」→「npm (hosted)」を選ぶ
+1. 右上の「Create Repository」をクリックし、Select Format で「npm」、Select Type で「Hosted」を選ぶ
 2. Name に `npm-hosted` を入力する
-3. Hosted の欄の Deployment policy が **Disable redeploy** になっていることを確かめる
-4. 「Create repository」をクリックする
+3. 下へスクロールし、「Hosted」の欄の Deployment Policy が **Disable redeploy** になっていることを確かめる
+4. 右上の「Create Repository」をクリックする
 
 **Why（Disable redeploy）**: 「同じバージョンの上書きを禁止する」という設定です。一度公開した `1.0.0` の中身が後から変わると、使う側は、いつインストールしたかによって違うものを使うことになります。第5章の lock ファイルで固定したバージョンも、意味がなくなってしまいます。
 
 ### npm-group に加える
 
-1. リポジトリの一覧で `npm-group` をクリックする
-2. Group の欄の「Available」にある `npm-hosted` を「Members」へ移す
-3. Members の中で、`npm-hosted` が `npm-proxy` より **上** になるように並べ替える
-4. 「Save」をクリックする
+1. リポジトリの一覧で `npm-group` をクリックする（一覧にないときは、第6章のステップ4で作る）
+2. 「Group」の欄の **Member Repositories** で、`npm-hosted` を選んで加える
+3. `npm-hosted` の「Move up」で、`npm-hosted` が `npm-proxy` より **上** になるように並べ替える
+4. 右上の「Save Changes」をクリックする
 
 **Why（並び順）**: npm-group は、Members の上から順にパッケージを探します。社内のパッケージを先に探すことで、外部の同じ名前のパッケージと取り違えにくくなります。
 
 ## ステップ3: npm Bearer Token Realm を有効にする
 
-1. 歯車のアイコン →「Security」→「Realms」を開く
+1. 左端の一番下の歯車のアイコン →「Settings」の「Security」の「Realms」を開く
 2. 「Available」にある **npm Bearer Token Realm** を「Active」へ移す
 3. 「Save」をクリックする
 
@@ -79,7 +80,7 @@ admin は、Nexus のすべての設定を変えられる強いユーザーで�
 
 ### 公開だけができるロールを作る
 
-1. 歯車のアイコン →「Security」→「Roles」を開き、「Create Role」をクリックする
+1. 「Settings」の「Security」の「Roles」を開き、「Create Role」をクリックする
 2. 種類（Type）は「Nexus role」を選ぶ
 3. Role ID と Role Name に `npm-publisher` を入力する
 4. Privileges（権限）で `nx-repository-view-npm-npm-hosted-*` を検索して追加する
@@ -89,7 +90,7 @@ admin は、Nexus のすべての設定を変えられる強いユーザーで�
 
 ### ユーザーを作る
 
-1. 「Security」→「Users」を開き、「Create local user」をクリックする
+1. 「Settings」の「Security」の「Users」を開き、「Create User」をクリックする
 2. 次のように入力する
 
     | 項目 | 入力する値 |
@@ -101,7 +102,7 @@ admin は、Nexus のすべての設定を変えられる強いユーザーで�
     | Status | Active |
     | Roles | `npm-publisher` を「Granted」へ移す |
 
-3. 「Create local user」をクリックする
+3. 保存のボタンをクリックする
 
 - Nexus のロールと権限: <https://help.sonatype.com/en/roles.html>
 

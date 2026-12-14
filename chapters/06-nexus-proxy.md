@@ -81,15 +81,25 @@ docker exec nexus cat /nexus-data/admin.password
 次に、画面下のパネルの「ポート」タブを開き、ポート 8081（Sonatype Nexus）の地球のアイコンをクリックします。Nexus の画面が開いたら、次の手順で初期設定をします。
 
 1. 右上の「Sign in」をクリックし、Username に `admin`、Password に先ほど表示した文字列を入力する
-2. 初期設定のウィザード（Setup）が始まるので、「Next」で進める
-3. 新しいパスワードを 2 回入力する。忘れないようにメモしておく
-4. 匿名アクセス（Anonymous Access）を聞かれたら、**Enable anonymous access** を選ぶ
-5. 利用許諾契約（End User License Agreement）が表示されたら、内容を確認して同意する
-6. 「Finish」で完了する
+2. 新しいパスワードを 2 回入力する。忘れないようにメモしておく
+3. ログインの画面に戻ったときは、新しいパスワードでもう一度ログインする
+4. 「Let's Get You Set Up」と表示されたら、「Get Started」をクリックする
+5. 初期設定のウィザードが始まる。4 つの画面を順に進める
+
+| 画面 | タイトル | 操作 |
+| :--- | :--- | :--- |
+| 1 | Welcome to Nexus Repository Community Edition | 「Next」をクリックする |
+| 2 | End User License Agreement | 内容を確認し、**I accept the terms and conditions** にチェックを入れて「Next」をクリックする |
+| 3 | Configure Anonymous Access | **Enable anonymous access** を選んで「Next」をクリックする（最初は Disable が選ばれているので、必ず切り替える） |
+| 4 | Required base telemetry | 一番下までスクロールし、**I understand this requirement and its impact.** にチェックを入れて「Finish」をクリックする |
+
+⚠️ **よくある失敗**: 画面3は、最初から「Disable anonymous access」が選ばれています。そのまま「Next」を押すと匿名アクセスが無効になり、後のステップで npm が `E401` のエラーになります。間違えたときは、左端の一番下の歯車のアイコンから「Settings」を開きます。「Security」の「Anonymous」を開き、「Allow anonymous users to access the server」にチェックを入れて保存します。
 
 **Why（匿名アクセス）**: 匿名アクセスを有効にすると、ログインしていない人でもパッケージをダウンロードできます。この講座では、取得は誰でもでき、公開（第8章）はログインした人だけができる、という社内でよくある形にします。匿名アクセスを無効にしたまま npm で取得しようとすると、`E401 Unable to authenticate` というエラーになります。
 
 **Why（利用許諾契約）**: Nexus の Community Edition は、利用許諾契約に同意するまで、パッケージのダウンロードを拒否します。同意していないと、npm のインストールが `403` のエラーで止まります。
+
+**Why（テレメトリ）**: Community Edition は、1 日に 1 回、利用状況のデータを Sonatype 社へ送ります。これを止めることはできません。30 日続けて送れないと、Nexus は読み取り専用になり、パッケージを公開できなくなります。Codespaces はインターネットにつながっているので、この講座では問題になりません。会社で導入するときは、送信を許可するかどうかを社内のルールと照らし合わせて確認します。
 
 ## ステップ3: 取得先を Nexus に切り替える（まだ動かない）
 
@@ -136,22 +146,37 @@ npm error 404 Repository not found - GET http://localhost:8081/repository/npm-gr
 
 Nexus の画面で、リポジトリを 2 つ作ります。
 
+### リポジトリの一覧を開く
+
+1. 画面の左端に並ぶアイコンのうち、一番下の歯車のアイコンをクリックする
+2. 「Settings」の画面が開く。「Repository」の「Repositories」の右にある「View」をクリックする
+3. リポジトリの一覧が開く。最初は Maven と NuGet のリポジトリだけが並んでいる
+
+リポジトリは、右上の「Create Repository」から、次の 3 つの画面を順に進めて作ります。
+
+| 画面 | タイトル | 操作 |
+| :--- | :--- | :--- |
+| 1 | Select Format | 並んでいる形式の中から「npm」を選ぶ |
+| 2 | Select Type | 「Proxy」「Hosted」「Group」の中から、作る種類を選ぶ |
+| 3 | Configure | Name などを入力し、右上の「Create Repository」をクリックする |
+
 ### npm-proxy（npm レジストリのキャッシュ）を作る
 
-1. 上部の歯車のアイコン（Server administration and configuration）をクリックする
-2. 左のメニューの「Repository」→「Repositories」を開き、「Create repository」をクリックする
-3. 一覧から「npm (proxy)」を選ぶ
-4. Name に `npm-proxy`、Remote storage に `https://registry.npmjs.org` を入力する
-5. ほかの項目はそのままにして、一番下の「Create repository」をクリックする
+1. 「Create Repository」をクリックし、Select Format で「npm」、Select Type で「Proxy」を選ぶ
+2. Name に `npm-proxy` を入力する
+3. 下へスクロールし、「Proxy」の欄の **Remote Storage**（最初は `https://` と薄く表示されている入力欄）に `https://registry.npmjs.org` を入力する
+4. ほかの項目はそのままにして、右上の「Create Repository」をクリックする
 
 ### npm-group（窓口）を作る
 
-1. もう一度「Create repository」をクリックし、「npm (group)」を選ぶ
+1. もう一度「Create Repository」をクリックし、Select Format で「npm」、Select Type で「Group」を選ぶ
 2. Name に `npm-group` を入力する
-3. Group の欄の「Available」にある `npm-proxy` を選び、矢印のボタンで「Members」へ移す
-4. 一番下の「Create repository」をクリックする
+3. 下へスクロールし、「Group」の欄の **Member Repositories** で、`npm-proxy` を選んで加える
+4. 右上の「Create Repository」をクリックする
 
 リポジトリの一覧に `npm-proxy` と `npm-group` が並べば完了です。
+
+⚠️ **よくある失敗**: このステップを飛ばすと、第8章で `npm-hosted` の追加先となる `npm-group` が見つかりません。第8章へ進む前に、一覧に 2 つとも並んでいることを確かめてください。
 
 もう一度、Nexus 経由で調べてみます。
 
@@ -169,6 +194,10 @@ npm view date-fns version
 ```
 
 今度は表示されました。npm は Nexus に問い合わせ、Nexus が npm レジストリから情報を取ってきて答えています。
+
+⚠️ **よくある失敗**: `E401 Unable to authenticate` と表示されたときは、Nexus の匿名アクセスが無効になっています。ステップ2の「よくある失敗」の方法で有効にしてください。
+
+⚠️ **よくある誤解**: Nexus のコンテナの名前が `nexus` なので、URL の `localhost` を `nexus` に変えたくなります。しかし、`nexus` という名前は Docker の中でしか通じません。npm からは `getaddrinfo ENOTFOUND nexus` というエラーになります。Nexus のポート 8081 は `localhost` に転送されているので、URL は `http://localhost:8081/...` のままにします。
 
 - Nexus の npm リポジトリ: <https://help.sonatype.com/en/npm-registry.html>
 

@@ -1,11 +1,11 @@
 # 全章目次
 
-この講座は全 11 章（第0章〜第10章）で構成されています。第0章から順番に進めてください。
+この講座は全 13 章（第0章〜第12章）で構成されています。第0章から順番に進めてください。
 
 講座を通して、学習者は `work/` フォルダの中に 2 つのプロジェクトを自分で作ります。
 
-- **`work/my-app/`**: 第3章で空のフォルダから作る Web アプリです。第4〜6章で育て、第9章で自作モジュールを組み込みます
-- **`work/validators/`**: 第7章で作る小さなモジュール `@starter/validators` です。第8章で社内リポジトリ（Nexus）へ公開します
+- **`work/my-app/`**: 第3章で空のフォルダから作る Web アプリです。第4〜6章で育て、第9章で自作モジュールを組み込みます。第11章で TypeScript にします
+- **`work/validators/`**: 第7章で作る小さなモジュール `@starter/validators` です。第8章で社内リポジトリ（Nexus）へ公開します。第10章で TypeScript にします
 
 ```mermaid
 flowchart LR
@@ -14,7 +14,8 @@ flowchart LR
     C3 --> C6["第6章<br>Nexus 経由で取得"]
     C6 --> C7["第7〜8章<br>validators を作って公開"]
     C7 --> C9["第9章<br>my-app で再利用"]
-    C9 --> C10["第10章<br>ふりかえり"]
+    C9 --> C10["第10〜11章<br>TypeScript にする"]
+    C10 --> C12["第12章<br>ふりかえり"]
 ```
 
 ## Part 0: 準備
@@ -47,11 +48,18 @@ flowchart LR
 | 08 | [Nexus へ公開する](./08-nexus-publish.md) | `work/validators/package.json`, `~/.npmrc` | 認証を設定して `npm publish` し、バージョンを上げて再公開できる |
 | 09 | [my-app でモジュールを再利用する](./09-reuse-module.md) | `work/my-app/.npmrc`, `package.json` | Nexus から自作モジュールを取得し、更新を取り込める |
 
-## Part D: まとめ
+## Part D: TypeScript にする
 
 | 章 | タイトル | 触るファイル | ゴール |
 | :--- | :--- | :--- | :--- |
-| 10 | [ふりかえりと次の一歩](./10-wrap-up.md) | なし | 全体の流れを図で説明でき、次に学ぶことを選べる |
+| 10 | [validators を TypeScript で書き直す](./10-typescript-module.md) | `work/validators/tsconfig.json`, `package.json`, `vite.config.js` | `tsc` で型をチェックし、型定義ファイル付きのパッケージを公開できる |
+| 11 | [my-app を TypeScript にする](./11-typescript-app.md) | `work/my-app/tsconfig.json`, `package.json`, `index.html` | 型定義ファイルの役割を説明でき、型のチェックをビルドに組み込める |
+
+## Part E: まとめ
+
+| 章 | タイトル | 触るファイル | ゴール |
+| :--- | :--- | :--- | :--- |
+| 12 | [ふりかえりと次の一歩](./12-wrap-up.md) | なし | 全体の流れを図で説明でき、次に学ぶことを選べる |
 
 ## フォルダの役割
 

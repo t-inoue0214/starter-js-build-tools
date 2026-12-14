@@ -1,4 +1,4 @@
-# 第10章: ふりかえりと次の一歩
+# 第12章: ふりかえりと次の一歩
 
 ## この章のゴール
 
@@ -12,7 +12,7 @@
 
 ## 前提
 
-- [第9章](./09-reuse-module.md) を終えていること
+- [第11章](./11-typescript-app.md) を終えていること
 
 ## ステップ1: 全体の流れをふりかえる
 
@@ -51,6 +51,9 @@ flowchart LR
 | 第7章 | 必要なファイルがパッケージに入らず、不要なファイルが入る | `files` と `npm pack --dry-run` |
 | 第8章 | 同じバージョンで上書きして公開できない | `npm version` とセマンティックバージョニング |
 | 第9章 | 社内パッケージを社外から取ってしまうおそれがある | `@starter:registry` |
+| 第10章 | 打ち間違いに、実行するまで気づけない | TypeScript と `tsc` |
+| 第11章 | 型定義ファイルのないパッケージは、型をチェックできない | パッケージに含める `.d.ts` と `exports` の `types` |
+| 第11章 | Vite は型の間違いがあってもビルドしてしまう | `tsc && vite build` |
 
 ## ステップ2: プロジェクトのファイルの役割をふりかえる
 
@@ -61,18 +64,19 @@ my-app/
 ├── .gitignore          ← Git に入れないもの（node_modules/ と dist/）       第3章
 ├── .npmrc              ← パッケージの取得先（Nexus）                         第6章・第9章
 ├── index.html          ← 画面の入口。Vite はここから読み始める               第3章
-├── main.js             ← 画面の JavaScript                                  第3章
+├── main.ts             ← 画面の TypeScript（第3章では main.js）              第11章
 ├── style.css           ← 画面の CSS                                          第3章
 ├── package.json        ← プロジェクトの設計図（依存・scripts）               第3章
 ├── package-lock.json   ← 実際に入れたバージョンの記録                       第3章・第5章
 ├── vite.config.js      ← Vite の設定                                         第4章
+├── tsconfig.json       ← TypeScript の設定                                   第11章
 ├── node_modules/       ← ダウンロードしたパッケージ（コミットしない）       第3章
 └── dist/               ← 本番用のファイル（コミットしない）                 第4章
 ```
 
 | コミットするもの | コミットしないもの |
 | :--- | :--- |
-| `package.json`、`package-lock.json`、`.npmrc`（取得先だけ）、`vite.config.js`、ソースコード | `node_modules/`、`dist/`、`*.tgz`、トークンを含む `~/.npmrc` |
+| `package.json`、`package-lock.json`、`.npmrc`（取得先だけ）、`vite.config.js`、`tsconfig.json`、ソースコード | `node_modules/`、`dist/`、`*.tgz`、トークンを含む `~/.npmrc` |
 
 コミットしないものは、すべて「コミットするものから作り直せるもの」か「秘密の情報」です。
 
@@ -83,7 +87,7 @@ my-app/
 1. **`package.json` の `scripts`**: どう起動し、どうビルドするのかがわかる。`dev`・`build`・`test` などの名前を探す
 2. **`package.json` の `dependencies` と `devDependencies`**: 何を使って作られているかがわかる。`vite` があれば Vite、`webpack` があれば webpack を使っている
 3. **`.npmrc`**: パッケージをどこから取得しているかがわかる。社内リポジトリの URL が書かれていることが多い
-4. **ビルドツールの設定ファイル**（`vite.config.js` など）: 出力先や公開する場所の設定がわかる
+4. **ビルドツールの設定ファイル**（`vite.config.js`・`tsconfig.json` など）: 出力先や公開する場所、型のチェックの厳しさがわかる
 5. **`README.md`**: 上の 4 つで見当をつけてから読むと、内容が頭に入りやすい
 
 最初に実行するコマンドは、たいてい次の 2 つです。
@@ -107,7 +111,8 @@ npm run dev
 | 依存の置き場 | プロジェクトの `node_modules/` | ユーザーの `~/.m2/repository` |
 | バージョンの固定 | `package-lock.json` | `pom.xml` に固定のバージョンを書く |
 | 環境の再現 | `npm ci` | （近いものなし。`pom.xml` の固定のバージョンで再現する） |
-| ビルド | `npm run build`（Vite） | `mvn package` |
+| 型のチェック | `tsc`（`tsconfig.json`） | `javac`（コンパイル） |
+| ビルド | `npm run build`（`tsc` と Vite） | `mvn package` |
 | 出力先 | `dist/` | `target/` |
 | 配布する形 | `.tgz`（`npm pack`） | `.jar` |
 | 公開 | `npm publish` | `mvn deploy` |
@@ -124,8 +129,7 @@ npm run dev
 
 | 学ぶこと | 内容 | この講座とのつながり |
 | :--- | :--- | :--- |
-| TypeScript | JavaScript に型を付けた言語。ビルドで JavaScript に変換する | 第7章の「ビルドが欠かせなくなる」理由になる |
-| フレームワーク（React / Vue など） | 画面を部品に分けて作る仕組み | `npm create vite@latest -- --template react` のように、Vite のテンプレートから始められる |
+| フレームワーク（React / Vue など） | 画面を部品に分けて作る仕組み | `npm create vite@latest -- --template react-ts` のように、Vite のテンプレートから始められる |
 | Vitest | Vite と同じ設定で動くテストツール | 第7章の `try.js` の確認を自動にできる |
 | ESLint / Prettier | コードの書き方を検査・整形するツール | `devDependencies` に入れて、`scripts` から実行する |
 | pnpm | npm と同じ役割の、速くてディスクを節約するパッケージマネージャー | `package.json` はそのまま使える。lock ファイルは `pnpm-lock.yaml` になる |
@@ -165,5 +169,5 @@ npm run dev
 
 ---
 
-| [← 第9章: my-app でモジュールを再利用する](./09-reuse-module.md) | [全章目次](./README.md) | |
+| [← 第11章: my-app を TypeScript にする](./11-typescript-app.md) | [全章目次](./README.md) | |
 | - | :-: | --: |

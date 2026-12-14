@@ -298,5 +298,5 @@ npm outdated
 
 ---
 
-| [← 第8章: Nexus へ公開する](./08-nexus-publish.md) | [全章目次](./README.md) | [第10章: ふりかえりと次の一歩 →](./10-wrap-up.md) |
+| [← 第8章: Nexus へ公開する](./08-nexus-publish.md) | [全章目次](./README.md) | [第10章: validators を TypeScript で書き直す →](./10-typescript-module.md) |
 | - | :-: | --: |

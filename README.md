@@ -24,7 +24,7 @@
 
 - [starter-vanilla-js](https://github.com/t-inoue0214/starter-vanilla-js): ブラウザ上の JavaScript、ES Modules（`import` / `export`）、`fetch`
 
-この講座では **プログラミングは学びません**。JavaScript のコードは教材側で用意してあり、あなたが手を動かすのはコマンドの実行と設定ファイルの記述です。React などのフレームワークや TypeScript も扱いません。
+この講座では **プログラミングは学びません**。JavaScript のコードは教材側で用意してあり、あなたが手を動かすのはコマンドの実行と設定ファイルの記述です。React などのフレームワークは扱いません。後半では、作ったプロジェクトを TypeScript に置き換え、型のチェックをビルドに組み込みます（TypeScript の文法そのものは学びません）。
 
 ---
 
@@ -99,7 +99,7 @@
 
 ## 📚 3. この講座で学ぶこと
 
-この講座は全 11 章（第0章〜第10章）で構成されています。詳しい目次は [chapters/README.md](./chapters/README.md) を見てください。
+この講座は全 13 章（第0章〜第12章）で構成されています。詳しい目次は [chapters/README.md](./chapters/README.md) を見てください。
 
 | Part | 章 | 学ぶ内容 |
 | :--- | :--- | :--- |
@@ -107,7 +107,8 @@
 | A. 基礎 | 01〜02 | Node.js と npm の正体、なぜビルドツールが必要なのか、Vite を選ぶ理由 |
 | B. my-app を作る | 03〜05 | 空のフォルダから始めるプロジェクト作成、Vite での開発とビルド、依存パッケージの管理 |
 | C. 社内リポジトリで共有する | 06〜09 | Nexus 経由での取得、小さなモジュールの作成、Nexus への公開、別プロジェクトでの再利用 |
-| D. まとめ | 10 | ふりかえりと次に学ぶこと |
+| D. TypeScript にする | 10〜11 | 型のチェック、型定義ファイル付きのパッケージの公開と利用 |
+| E. まとめ | 12 | ふりかえりと次に学ぶこと |
 
 ---
 
@@ -118,6 +119,7 @@
 - **OS:** Debian GNU/Linux (Bookworm)
 - **実行環境:** Node.js 26 LTS（npm 11 同梱）
 - **ビルドツール:** Vite 8
+- **型のチェック:** TypeScript 7
 - **社内リポジトリ:** Sonatype Nexus Repository Community Edition（Docker-in-Docker 上で起動）
 - **エディタ:** VS Code (Codespaces)
 

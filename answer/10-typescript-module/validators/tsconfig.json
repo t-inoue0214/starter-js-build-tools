@@ -1,0 +1,26 @@
+// TypeScript の設定（項目の一覧: https://www.typescriptlang.org/tsconfig/）
+// このファイルだけは、JSON でもコメントを書ける
+{
+  "compilerOptions": {
+    // どの年の JavaScript の機能を使ってよいか（replaceAll などを使うため 2023 にする）
+    "target": "es2023",
+    // import / export の書き方。ES Modules を使う
+    "module": "esnext",
+    // import の書き方の解決方法。Vite などのビルドツールを使うときの設定
+    "moduleResolution": "bundler",
+    // 型のチェックを厳しくする（現場では基本的に有効にする）
+    "strict": true,
+    // import のパスに .ts を付けて書けるようにする
+    "allowImportingTsExtensions": true,
+    // 型定義ファイル（.d.ts）を出力する
+    "declaration": true,
+    // 型定義ファイルだけを出力する（JavaScript への変換は Vite に任せる）
+    "emitDeclarationOnly": true,
+    // ソースコードの置き場所
+    "rootDir": "src",
+    // 型定義ファイルの出力先（Vite と同じ dist/）
+    "outDir": "dist"
+  },
+  // 型をチェックするファイル（src/ の中だけ）
+  "include": ["src"]
+}
